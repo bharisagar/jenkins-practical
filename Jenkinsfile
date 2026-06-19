@@ -2,30 +2,13 @@ pipeline {
     agent any
 
     stages {
-        stage('Checkout') {
-            steps {
-                checkout scm
-            }
-        }
-
-        stage('Show Workspace') {
+        stage('Dev Branch Build') {
             steps {
                 sh '''
-                echo "Current user:"
-                whoami
-
-                echo "Current workspace:"
+                echo "This is DEV branch pipeline"
+                echo "Current branch is dev"
                 pwd
-
-                echo "Files:"
                 ls -la
-                '''
-            }
-        }
-
-        stage('Run Script') {
-            steps {
-                sh '''
                 chmod +x hello.sh
                 ./hello.sh
                 '''
@@ -35,11 +18,11 @@ pipeline {
 
     post {
         success {
-            echo 'Pipeline completed successfully'
+            echo 'Dev branch pipeline completed successfully'
         }
 
         failure {
-            echo 'Pipeline failed'
+            echo 'Dev branch pipeline failed'
         }
     }
 }
